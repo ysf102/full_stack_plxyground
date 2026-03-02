@@ -1,0 +1,14 @@
+{
+  "name": "plxyground-root",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm run web",
+    "start:admin": "cd admin-panel && npm start",
+    "start:all": "bash scripts/start-all.sh",
+    "smoke": "bash scripts/smoke.sh"
+  },
+  "devDependencies": {}
+}
+
