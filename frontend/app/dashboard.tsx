@@ -70,7 +70,9 @@ export default function DashboardScreen() {
   return (
     <ThemedView style={styles.root}>
       <View style={styles.sidebar}>
-        <ThemedText style={styles.logo}>PLXYGROUND</ThemedText>
+        <Link href="/landing">
+          <ThemedText style={styles.logo}>PLXYGROUND</ThemedText>
+        </Link>
         <View style={styles.navSection}>
           <ThemedText style={[styles.navItem, styles.navItemActive]}>Dashboard</ThemedText>
           <Link href="/(tabs)" style={styles.navItemLink}>

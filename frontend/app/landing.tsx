@@ -1,4 +1,4 @@
-import { ImageBackground, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, ImageBackground, ScrollView, StyleSheet, View } from 'react-native';
 import { Link, Redirect } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ThemedText } from '@/components/themed-text';
@@ -40,26 +40,68 @@ export default function LandingScreen() {
     <ScrollView style={styles.root} contentContainerStyle={{ flexGrow: 1 }}>
       <ImageBackground source={{ uri: HERO_IMAGE }} style={styles.bg} resizeMode="cover">
         <View style={styles.overlay} />
-        <ThemedView style={styles.heroContent}>
-          <ThemedText type="title" style={styles.title}>
-            Create. Compete. Inspire.
-          </ThemedText>
-          <ThemedText style={styles.subtitle}>
-            The all-in-one platform for modern sports creators. Share your training, grow your
-            community, and turn your skills into income.
-          </ThemedText>
-          <View style={styles.buttonsRow}>
-            <Link href="/auth/creator-signup" style={[styles.button, styles.primary]}>
-              <ThemedText style={styles.buttonText}>Get started as a creator</ThemedText>
+        <View style={styles.navbar}>
+          <ThemedText style={styles.navLogo}>PLXYGROUND</ThemedText>
+          <View style={styles.navLinks}>
+            <Link href="/landing">
+              <ThemedText style={styles.navLinkText}>Features</ThemedText>
             </Link>
-            <Link href="/auth/business-signup" style={[styles.button, styles.secondary]}>
-              <ThemedText style={styles.buttonText}>I&apos;m a brand or club</ThemedText>
+            <Link href="/(tabs)">
+              <ThemedText style={styles.navLinkText}>Creators</ThemedText>
+            </Link>
+            <Link href="/auth/creator-login">
+              <ThemedText style={styles.navLinkText}>Login</ThemedText>
             </Link>
           </View>
-          <View style={styles.heroStrip}>
-            <ThemedText style={styles.heroStripText}>
-              Trusted by athletes, coaches, and sports creators worldwide.
-            </ThemedText>
+        </View>
+        <ThemedView style={styles.heroContent}>
+          <View style={styles.heroRow}>
+            <View style={styles.heroLeft}>
+              <ThemedText type="title" style={styles.title}>
+                Create. Compete. Inspire.
+              </ThemedText>
+              <ThemedText style={styles.subtitle}>
+                The all-in-one platform for modern sports creators. Share your training, grow your
+                community, and turn your skills into income.
+              </ThemedText>
+              <View style={styles.buttonsRow}>
+                <Link href="/auth/creator-signup" style={[styles.button, styles.primary]}>
+                  <ThemedText style={styles.buttonText}>Get started as a creator</ThemedText>
+                </Link>
+                <Link href="/auth/business-signup" style={[styles.button, styles.secondary]}>
+                  <ThemedText style={styles.buttonTextSecondary}>I&apos;m a brand or club</ThemedText>
+                </Link>
+              </View>
+              <View style={styles.heroStrip}>
+                <ThemedText style={styles.heroStripText}>
+                  10K+ creators · 500K+ fans · 2M+ views
+                </ThemedText>
+              </View>
+            </View>
+            <View style={styles.heroMediaGrid}>
+              <View style={styles.heroMediaCol}>
+                <Image
+                  source={{
+                    uri: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=600&q=80',
+                  }}
+                  style={styles.heroMediaLarge}
+                />
+              </View>
+              <View style={styles.heroMediaCol}>
+                <Image
+                  source={{
+                    uri: 'https://images.unsplash.com/photo-1517832207067-4db24a2ae47c?auto=format&fit=crop&w=400&q=80',
+                  }}
+                  style={styles.heroMediaSmall}
+                />
+                <Image
+                  source={{
+                    uri: 'https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=400&q=80',
+                  }}
+                  style={styles.heroMediaSmall}
+                />
+              </View>
+            </View>
           </View>
         </ThemedView>
       </ImageBackground>
@@ -178,6 +220,32 @@ const styles = StyleSheet.create({
     height: 360,
     justifyContent: 'center',
   },
+  navbar: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    paddingHorizontal: 24,
+    paddingVertical: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    zIndex: 10,
+  },
+  navLogo: {
+    color: '#f9fafb',
+    fontSize: 18,
+    fontWeight: '700',
+    letterSpacing: 2,
+  },
+  navLinks: {
+    flexDirection: 'row',
+    gap: 20,
+  },
+  navLinkText: {
+    color: '#e5e7eb',
+    fontSize: 13,
+  },
   overlay: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: 'rgba(2,6,23,0.82)',
@@ -187,6 +255,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingVertical: 40,
     justifyContent: 'center',
+  },
+  heroRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 16,
+    alignItems: 'center',
+  },
+  heroLeft: {
+    flexBasis: '52%',
+    maxWidth: 520,
   },
   title: {
     color: '#f9fafb',
@@ -220,6 +298,10 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#0b1120',
+    fontWeight: '600',
+  },
+  buttonTextSecondary: {
+    color: '#e5e7eb',
     fontWeight: '600',
   },
   heroStrip: {
@@ -333,6 +415,29 @@ const styles = StyleSheet.create({
   footerCopy: {
     color: '#6b7280',
     fontSize: 12,
+  },
+  heroMediaGrid: {
+    flexBasis: '42%',
+    flexDirection: 'row',
+    gap: 10,
+  },
+  heroMediaCol: {
+    flex: 1,
+    gap: 10,
+  },
+  heroMediaLarge: {
+    width: '100%',
+    height: 180,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: 'rgba(96,165,250,0.6)',
+  },
+  heroMediaSmall: {
+    width: '100%',
+    height: 85,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(148,163,184,0.6)',
   },
 });
 

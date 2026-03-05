@@ -1,23 +1,25 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { api } from '@/lib/api';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/contexts/ToastContext';
+import { PrimaryButton } from '@/components/ui/PrimaryButton';
 
 const CONTENT_TYPES = ['article', 'video_embed', 'image_story'] as const;
 
 export default function CreatePostScreen() {
   const { user } = useAuth();
   const router = useRouter();
+  const { showToast } = useToast();
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [mediaUrl, setMediaUrl] = useState('');
   const [contentType, setContentType] = useState<(typeof CONTENT_TYPES)[number]>('article');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
 
   if (!user) {
     return (
@@ -29,7 +31,6 @@ export default function CreatePostScreen() {
 
   const onSubmit = async () => {
     setError(null);
-    setSuccess(null);
     if (!mediaUrl) {
       setError('Media URL is required.');
       return;
@@ -46,10 +47,12 @@ export default function CreatePostScreen() {
         media_url: mediaUrl,
         content_type: contentType,
       });
-      setSuccess('Post submitted for moderation.');
+      showToast({ type: 'success', message: 'Post submitted for moderation.' });
       router.replace('/(tabs)');
     } catch (e: any) {
-      setError(e?.response?.data?.error || 'Failed to create post.');
+      const msg = e?.response?.data?.error || 'Failed to create post.';
+      setError(msg);
+      showToast({ type: 'error', message: msg });
     } finally {
       setSubmitting(false);
     }
@@ -89,10 +92,13 @@ export default function CreatePostScreen() {
         style={styles.input}
       />
       {error && <ThemedText style={styles.error}>{error}</ThemedText>}
-      {success && <ThemedText style={styles.success}>{success}</ThemedText>}
-      <ThemedText style={[styles.button, submitting && styles.buttonDisabled]} onPress={onSubmit}>
-        {submitting ? 'Submitting...' : 'Submit'}
-      </ThemedText>
+      <View style={{ marginTop: 8 }}>
+        <PrimaryButton
+          label={submitting ? 'Submitting...' : 'Submit'}
+          onPress={onSubmit}
+          disabled={submitting}
+        />
+      </View>
     </ThemedView>
   );
 }
@@ -111,30 +117,18 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#e5e7eb',
-    borderRadius: 8,
+    borderColor: 'rgba(148,163,184,0.35)',
+    borderRadius: 12,
     padding: 10,
+    color: '#e5e7eb',
+    backgroundColor: 'rgba(15,23,42,0.85)',
   },
   textarea: {
     height: 120,
     textAlignVertical: 'top',
   },
-  button: {
-    backgroundColor: '#2563eb',
-    color: '#f9fafb',
-    textAlign: 'center',
-    paddingVertical: 12,
-    borderRadius: 10,
-    fontWeight: '600',
-  },
-  buttonDisabled: {
-    opacity: 0.7,
-  },
   error: {
     color: '#b91c1c',
-  },
-  success: {
-    color: '#166534',
   },
 });
 
